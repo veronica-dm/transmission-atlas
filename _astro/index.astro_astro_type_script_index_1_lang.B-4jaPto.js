@@ -1,0 +1,1 @@
+import{t as e}from"./headingText.C3CQ_sWf.js";function t(t){let n=document.createTreeWalker(t,NodeFilter.SHOW_TEXT),r;for(;r=n.nextNode();){if(r.parentElement?.closest(`script,style,svg,[data-marquiz-id],[role=timer]`))continue;let t=r.textContent??``,n=e(t);t!==n&&(r.textContent=n)}}t(document.body);
