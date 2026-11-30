@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import { headingText } from "../headingText.js";
+import { workshop } from "../content.js";
+interface Props {
+  title: string;
+  copy: string;
+  image: string;
+  label?: string;
+}
+const { title, copy, image, label } = Astro.props;
+const Tag = label ? "a" : "article";
+---
+
+<Tag
+  class="workshop-card"
+  href={label ? workshop.booking : undefined}
+  data-quiz={label ? true : undefined}
+  aria-label={label}
+>
+  <h3>{headingText(title)}</h3>
+  <p>{copy}</p>
+  <img
+    class="service-part"
+    src={image}
+    alt=""
+    decoding="async"
+    loading="lazy"
+  />
+  {label && <Icon name="arrow" size={18} />}
+</Tag>

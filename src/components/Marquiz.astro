@@ -1,0 +1,74 @@
+---
+import { workshop } from "../content.js";
+const bookingId = new URL(workshop.booking).pathname.slice(1);
+const widgetId = new URL(workshop.vitaliy).pathname.slice(1);
+---
+
+<script define:vars={{ bookingId, widgetId }}>
+  const loader = document.createElement("script");
+  loader.async = true;
+  loader.src = "https://script.marquiz.ru/v2.js";
+  function initialize() {
+    const quiz = window.Marquiz;
+    quiz.init({
+      host: "//quiz.marquiz.ru",
+      region: "ru",
+      id: bookingId,
+      autoOpen: 40,
+      autoOpenFreq: "always",
+      openOnExit: true,
+      disableOnMobile: false,
+    });
+    quiz.add([
+      "Inline",
+      {
+        id: bookingId,
+        buttonText: "«Старт»",
+        bgColor: "#ffb13b",
+        textColor: "#1d2529",
+        rounded: false,
+        shadow: false,
+        blicked: false,
+        fixed: false,
+        buttonOnMobile: false,
+        disableOnMobile: false,
+        symbolIconId: "native",
+        symbolMode: "icon",
+        emojiPack: "standard",
+        fullWidth: false,
+      },
+    ]);
+    quiz.add([
+      "Widget",
+      {
+        id: widgetId,
+        position: "left",
+        delay: 10,
+        autoOpen: 15,
+        disableOnMobile: false,
+        disableIfClosed: false,
+        hiddenArrowOnMobile: false,
+      },
+    ]);
+    for (const link of document.querySelectorAll("a[data-quiz]")) {
+      link.addEventListener("click", (event) => {
+        if (
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.shiftKey ||
+          typeof quiz.showModal !== "function"
+        )
+          return;
+        event.preventDefault();
+        quiz.showModal(bookingId);
+      });
+    }
+  }
+  loader.onload = () => {
+    if (document.readyState === "loading")
+      document.addEventListener("DOMContentLoaded", initialize, { once: true });
+    else initialize();
+  };
+  document.head.append(loader);
+</script>

@@ -1,0 +1,136 @@
+---
+import Icon from "./Icon.astro";
+import { makes } from "../brands.js";
+import { workshop } from "../content.js";
+import { symptoms } from "../diagnostic.js";
+---
+
+<section
+  class="chapter dark-chapter inspection"
+  id="workshop"
+  aria-labelledby="check-title"
+>
+  <div class="shell">
+    <h2 id="check-title">Онлайн-диагностика АКПП</h2>
+    <div class="check-panel">
+      <p class="section-intro">
+        Укажите модель и симптом. Подскажем, с чего начать проверку коробки.
+      </p>
+      <div class="check-fields">
+        <label>
+          Марка
+          <select id="check-make">
+            <option value="">Выберите марку</option>
+            {Object.entries(makes).map(([id, name]) => (
+              <option value={id}>{name}</option>
+            ))}
+            <option value="other">Другая марка</option>
+          </select>
+        </label>
+        <label>
+          Модель
+          <select id="check-model" disabled>
+            <option value="">Выберите модель</option>
+          </select>
+        </label>
+        <label>
+          Что происходит
+          <select id="check-symptom" disabled>
+            <option value="">Выберите проявление</option>
+            {symptoms.map((s, i) => (
+              <option value={i}>{s.label}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Как именно это проявляется
+          <select id="check-detail" disabled>
+            <option value="">Уточните симптом</option>
+          </select>
+        </label>
+      </div>
+      <div class="check-result" aria-live="polite">
+        <h3>С чего начать проверку</h3>
+        <p class="check-summary">
+          Выберите автомобиль и опишите симптом. Здесь появится предварительная
+          рекомендация.
+        </p>
+        <p class="check-advice"></p>
+        <p class="check-price" hidden>
+          Первичная диагностика — бесплатно. Объём работ и стоимость ремонта
+          мастер уточнит после осмотра.
+        </p>
+      </div>
+    </div>
+    <a class="primary chapter-action" href={workshop.booking} data-quiz>
+      Записаться на проверку <Icon name="arrow" size={17} />
+    </a>
+  </div>
+</section>
+<script>
+  import { headingText } from "../headingText.js";
+  import models from "../models.json";
+  import { symptoms } from "../diagnostic.js";
+  const root = document.querySelector<HTMLElement>("#workshop")!;
+  const pick = (id: string) =>
+    root.querySelector<HTMLSelectElement>("#check-" + id)!;
+  const make = pick("make"),
+    model = pick("model"),
+    symptom = pick("symptom"),
+    detail = pick("detail");
+  const summary = root.querySelector<HTMLElement>(".check-summary")!,
+    advice = root.querySelector<HTMLElement>(".check-advice")!,
+    price = root.querySelector<HTMLElement>(".check-price")!;
+  const intro = summary.textContent;
+  function render() {
+    const ready = detail.value !== "";
+    const current = symptoms[Number(symptom.value)];
+    summary.textContent = ready
+      ? [
+          make.selectedOptions[0].text,
+          model.selectedOptions[0].text,
+          detail.selectedOptions[0].text,
+        ].join(" · ")
+      : intro;
+    advice.textContent = ready
+      ? [current.check, current.followUp[Number(detail.value)]].join(" ")
+      : "";
+    summary.textContent = headingText(summary.textContent ?? "");
+    advice.textContent = headingText(advice.textContent ?? "");
+    price.hidden = !ready;
+  }
+  function resetDetail() {
+    detail.replaceChildren(new Option("Уточните симптом", ""));
+    detail.disabled = symptom.value === "";
+    if (!detail.disabled) {
+      for (const [i, name] of symptoms[
+        Number(symptom.value)
+      ].details.entries()) {
+        detail.add(new Option(headingText(name), String(i)));
+      }
+    }
+    render();
+  }
+  make.addEventListener("change", () => {
+    model.replaceChildren(new Option("Выберите модель", ""));
+    model.disabled = !make.value;
+    if (make.value) {
+      for (const m of [
+        ...(models[make.value as keyof typeof models] ?? []),
+        "Другая модель",
+      ]) {
+        model.add(new Option(m, m));
+      }
+    }
+    symptom.value = "";
+    symptom.disabled = true;
+    resetDetail();
+  });
+  model.addEventListener("change", () => {
+    symptom.value = "";
+    symptom.disabled = !model.value;
+    resetDetail();
+  });
+  symptom.addEventListener("change", resetDetail);
+  detail.addEventListener("change", render);
+</script>

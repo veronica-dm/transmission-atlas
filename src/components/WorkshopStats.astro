@@ -1,0 +1,21 @@
+---
+const stats = [
+  ["18 лет", "ремонтируем коробки передач"],
+  ["26 000+", "коробок отремонтировали"],
+  ["19", "сотрудников в штате"],
+  ["12 лет", "средний стаж команды"],
+];
+---
+
+<div class="stats-band dark-chapter" aria-label="Мастерская в цифрах">
+  <div class="shell">
+    <dl class="stats">
+      {stats.map(([value, label]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</div>

@@ -1,0 +1,278 @@
+---
+import { headingText } from "../headingText.js";
+import "@fontsource-variable/roboto-condensed";
+import "@fontsource-variable/roboto";
+import "../styles/site.css";
+import Icon from "../components/Icon.astro";
+import MessengerLinks from "../components/MessengerLinks.astro";
+import WorkshopCard from "../components/WorkshopCard.astro";
+import WorkshopStats from "../components/WorkshopStats.astro";
+import WorkshopCredentials from "../components/WorkshopCredentials.astro";
+import RepairDetails from "../components/RepairDetails.astro";
+import Marquiz from "../components/Marquiz.astro";
+import SymptomArt from "../components/SymptomArt.astro";
+import { services, symptoms, workshop } from "../content.js";
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#192127" />
+    <title>Диагностика и ремонт коробок передач в Москве</title>
+    <meta
+      name="description"
+      content="Диагностика и ремонт коробок передач у метро «Выхино». Опишите симптомы и запишитесь на диагностику."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      К содержанию
+    </a>
+    <header>
+      <div class="shell bar">
+        <a class="brand" href="./" aria-label="Ремонт коробок передач, главная">
+          <Icon name="gear" size={35} />
+          {workshop.name}
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="header-nav"
+          aria-label="Меню"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path class="menu-bars" d="M3 6h18 M3 12h18 M3 18h18" />
+            <path class="menu-close" d="m5 5 14 14 M19 5 5 19" />
+          </svg>
+        </button>
+        <nav id="header-nav" aria-label="Навигация">
+          <a href="#services">Услуги</a>
+          <a href="#process">Как проходит ремонт</a>
+          <a href="#cost">Цены</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+          <a class="secondary" href={workshop.booking} data-quiz>
+            Записаться <Icon name="arrow" size={17} />
+          </a>
+          <div class="menu-contacts">
+            <MessengerLinks />
+          </div>
+        </nav>
+        <noscript>
+          <style is:inline>
+            .bar .menu-toggle {
+              display: none;
+            }
+            .bar #header-nav {
+              display: flex;
+              flex-wrap: wrap;
+            }
+          </style>
+        </noscript>
+      </div>
+    </header>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle")!;
+      const nav = document.getElementById("header-nav")!;
+      function closeMenu() {
+        toggle.setAttribute("aria-expanded", "false");
+      }
+      toggle.addEventListener("click", () =>
+        toggle.setAttribute(
+          "aria-expanded",
+          String(toggle.getAttribute("aria-expanded") !== "true"),
+        ),
+      );
+      nav.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("a"))
+          closeMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          toggle.getAttribute("aria-expanded") === "true"
+        ) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (event.target instanceof Element && !event.target.closest("header"))
+          closeMenu();
+      });
+      window
+        .matchMedia("(max-width: 1000px)")
+        .addEventListener("change", closeMenu);
+    </script>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-inner">
+          <div class="art" aria-hidden="true">
+            <img
+              class="hero-photo"
+              src="./transmission.webp"
+              width="1221"
+              height="1024"
+              alt=""
+              fetchpriority="high"
+            />
+          </div>
+          <div class="intro">
+            <h1 id="hero-title">
+              {headingText("Срочный ремонт коробок передач по всей России")}
+            </h1>
+            <p>
+              Все марки. Диагностика за 30&nbsp;минут, ремонт
+              от&nbsp;2&nbsp;часов. С отчётом и официальной гарантией.
+            </p>
+            <div class="actions">
+              <a
+                class="primary"
+                href={workshop.booking}
+                data-quiz="Запись на диагностику"
+              >
+                Записаться на диагностику <Icon name="arrow" size={17} />
+              </a>
+              <a class="secondary" href="#symptoms">
+                Посмотреть симптомы <Icon name="arrow" size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <WorkshopStats />
+      <section
+        id="services"
+        class="services teeth"
+        aria-labelledby="service-title"
+      >
+        <div class="shell">
+          <div class="service-heading">
+            <h2 id="service-title">{headingText("С чем можно обратиться")}</h2>
+          </div>
+          <a
+            class="diagnostic"
+            href={workshop.booking}
+            data-quiz
+            aria-label="Записаться — Диагностика коробки"
+          >
+            <div>
+              <h3>{headingText("Диагностика коробки")}</h3>
+              <p>Начните здесь, если не знаете причину неисправности.</p>
+            </div>
+            <span class="secondary">
+              Записаться <Icon name="arrow" size={18} />
+            </span>
+          </a>
+          <ul class="service-list">
+            {services.map(([name, description, image]) => (
+              <li>
+                <WorkshopCard
+                  title={name}
+                  copy={description}
+                  image={`./services/${image}.webp`}
+                  label={`Записаться — ${name}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section class="quiz-wrap" id="quiz" aria-labelledby="quiz-title">
+        <div class="shell quiz-heading">
+          <img
+            class="quiz-boundary-art"
+            src="./measured-gears.webp"
+            alt=""
+            loading="lazy"
+          />
+          <h2 id="quiz-title">
+            {headingText("Ответьте на вопросы для диагностики")}
+          </h2>
+        </div>
+        <img
+          class="quiz-end-art"
+          src="./quiz-synchronizer.webp"
+          alt=""
+          width="840"
+          height="560"
+          loading="lazy"
+        />
+        <div class="quiz-frame-shell shell">
+          <div
+            class="quiz-inline"
+            data-marquiz-id={workshop.booking.split("/").pop()}
+          ></div>
+        </div>
+      </section>
+      <section
+        class="symptoms teeth"
+        id="symptoms"
+        aria-labelledby="symptom-title"
+      >
+        <div class="shell">
+          <div class="section-head">
+            <h2 id="symptom-title">
+              {headingText("Как ведёт себя ваша машина")}
+            </h2>
+            <p>
+              Вспомните, в какой момент появляется проблема. Эти детали
+              пригодятся мастеру ещё до осмотра.
+            </p>
+          </div>
+          <ul class="cards">
+            {symptoms.map(([title, description, icon]) => (
+              <li>
+                <SymptomArt name={icon} />
+                <h3>{headingText(title)}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+          <a
+            class="primary symptom-action"
+            href={workshop.booking}
+            data-quiz="Запись на диагностику"
+          >
+            Описать проблему <Icon name="arrow" size={17} />
+          </a>
+        </div>
+      </section>
+      <WorkshopCredentials />
+      <RepairDetails />
+    </main>
+    <script>
+      import { headingText } from "../headingText.js";
+      function bindShortWords(root: Element) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node: Node | null;
+        while ((node = walker.nextNode())) {
+          if (
+            node.parentElement?.closest(
+              "script,style,svg,[data-marquiz-id],[role=timer]",
+            )
+          )
+            continue;
+          const original = node.textContent ?? "";
+          const formatted = headingText(original);
+          if (original !== formatted) node.textContent = formatted;
+        }
+      }
+      bindShortWords(document.body);
+    </script>
+    <Marquiz />
+  </body>
+</html>

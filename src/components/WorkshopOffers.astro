@@ -1,0 +1,104 @@
+---
+import { headingText } from "../headingText.js";
+import Icon from "./Icon.astro";
+import { workshop } from "../content.js";
+---
+
+<section
+  class="atlas-surface chapter light-chapter corporate"
+  id="corporate"
+  aria-labelledby="corporate-title"
+>
+  <div class="shell">
+    <h2 id="corporate-title">
+      {headingText("Ремонт для физических и юридических лиц")}
+    </h2>
+    <div class="client-paths">
+      <article>
+        <span class="chapter-icon">
+          <Icon name="chat" size={34} />
+        </span>
+        <h3>{headingText("Частным владельцам")}</h3>
+        <p>
+          Опишите симптомы. Мастер подберёт время осмотра и обсудит с вами
+          стоимость ремонта.
+        </p>
+        <a class="primary chapter-action" href={workshop.booking} data-quiz>
+          Записать автомобиль <Icon name="arrow" size={17} />
+        </a>
+      </article>
+      <article>
+        <span class="chapter-icon">
+          <Icon name="fleet" size={34} />
+        </span>
+        <h3>{headingText("Компаниям и автопаркам")}</h3>
+        <p>
+          Пришлите список машин. Согласуем очередь ремонта и подготовим
+          документы для бухгалтерии.
+        </p>
+        <a
+          class="primary primary-wide chapter-action"
+          href={workshop.booking}
+          data-quiz
+        >
+          Получить предложение для компании <Icon name="arrow" size={17} />
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+<section
+  class="atlas-surface chapter promotion"
+  id="offer"
+  aria-labelledby="offer-title"
+>
+  <div class="shell chapter-grid">
+    <div>
+      <h2 id="offer-title">
+        {headingText("Забронируйте скидку на ремонт коробки")}
+      </h2>
+      <p class="section-intro">
+        Запишитесь на диагностику со скидкой на ремонт. Решение примете после
+        осмотра.
+      </p>
+      <a class="primary chapter-action" href={workshop.booking} data-quiz>
+        Забронировать скидку <Icon name="arrow" size={17} />
+      </a>
+    </div>
+    <div class="offer-actions" aria-label="Обратный отсчёт">
+      <img class="offer-art" src="./clutch-pack.webp" alt="" loading="lazy" />
+      <div
+        class="countdown"
+        role="timer"
+        aria-label="Время до окончания акции"
+        aria-live="off"
+        hidden
+      >
+        {["Часы", "Минуты", "Секунды"].map((label) => (
+          <span>
+            <b>00</b>
+            {label}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const clock = document.querySelector(".countdown");
+  if (clock instanceof HTMLElement) {
+    const digits = clock.querySelectorAll("b");
+    const period = 15 * 60 * 60;
+    const update = () => {
+      const remaining = period - (Math.floor(Date.now() / 1000) % period);
+      [
+        Math.floor(remaining / 3600),
+        Math.floor(remaining / 60) % 60,
+        remaining % 60,
+      ].forEach((v, i) => (digits[i].textContent = String(v).padStart(2, "0")));
+    };
+    update();
+    clock.hidden = false;
+    window.setInterval(update, 1000);
+  }
+</script>

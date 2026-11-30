@@ -1,0 +1,200 @@
+---
+import { headingText } from "../headingText.js";
+import OnlineCheck from "./OnlineCheck.astro";
+import BrandStrip from "./BrandStrip.astro";
+import Reviews from "./Reviews.astro";
+import WorkshopOffers from "./WorkshopOffers.astro";
+import MessengerLinks from "./MessengerLinks.astro";
+import Icon from "./Icon.astro";
+import { steps, priceGroups, faq, workshop } from "../content.js";
+const mapUrl =
+  "https://yandex.ru/maps/?text=" + encodeURIComponent(workshop.address);
+---
+
+<section
+  id="process"
+  class="chapter dark-chapter process"
+  aria-labelledby="process-title"
+>
+  <div class="shell chapter-grid">
+    <div>
+      <h2 id="process-title">{headingText("Что входит в работу")}</h2>
+      <p class="section-intro">
+        Мастер найдёт причину сбоя и объяснит, что потребуется вашей коробке.
+        Работы согласуем до ремонта.
+      </p>
+    </div>
+    <ol class="steps">
+      {steps.map(([title, copy]) => (
+        <li>
+          <h3>{headingText(title)}</h3>
+          <p>{copy}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<section
+  id="cost"
+  class="atlas-surface chapter light-chapter teeth cost"
+  aria-labelledby="cost-title"
+>
+  <div class="shell">
+    <h2 id="cost-title">{headingText("Сколько стоит ремонт")}</h2>
+    <div class="price-columns">
+      {priceGroups.map(([title, rows]) => (
+        <div class="price-group">
+          <h3>{headingText(title)}</h3>
+          <dl class="price-list">
+            {rows.map(([name, price]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{price}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+    <div class="price-footer">
+      <p class="price-note">
+        Цены примерные. После диагностики мастер рассчитает работу и детали для
+        вашей машины.
+      </p>
+      <a
+        class="primary primary-wide chapter-action"
+        href={workshop.booking}
+        data-quiz
+      >
+        Уточнить стоимость для моей машины <Icon name="arrow" size={17} />
+      </a>
+    </div>
+  </div>
+</section>
+<OnlineCheck />
+<section
+  class="atlas-surface chapter light-chapter teeth"
+  id="estimate"
+  aria-labelledby="estimate-title"
+>
+  <div class="shell">
+    <div class="section-head editorial-head">
+      <h2 id="estimate-title">
+        {headingText("Всегда ли коробке нужен капитальный ремонт?")}
+      </h2>
+      <p class="section-intro">
+        Толчок или гул сам по себе ещё не определяет объём ремонта. Вот какие
+        варианты можно обсудить с мастером после осмотра.
+      </p>
+    </div>
+    <div class="repair-options">
+      <article>
+        <h3>{headingText("Обслужить коробку")}</h3>
+        <p>
+          Если причина в уровне жидкости или течи, мастер объяснит, как
+          устранить причину и проверить результат.
+        </p>
+      </article>
+      <article>
+        <h3>{headingText("Восстановить узел")}</h3>
+        <p>
+          Когда изношена отдельная деталь, сравним стоимость её восстановления и
+          замены. Вы увидите, за что платите в каждом случае.
+        </p>
+      </article>
+      <article>
+        <h3>{headingText("Перебрать коробку")}</h3>
+        <p>
+          Если повреждения затронули несколько узлов, покажем износ после
+          разборки и согласуем список деталей до сборки.
+        </p>
+      </article>
+    </div>
+    <a class="primary chapter-action" href={workshop.booking} data-quiz>
+      Обсудить мою коробку <Icon name="arrow" size={17} />
+    </a>
+  </div>
+</section>
+<section
+  class="atlas-surface chapter dark-chapter teeth"
+  id="brands"
+  aria-labelledby="brands-title"
+>
+  <div class="shell">
+    <div class="section-head editorial-head">
+      <img
+        class="brand-scene"
+        src="./brand-workshop.webp"
+        alt=""
+        loading="lazy"
+      />
+      <h2 id="brands-title">
+        {headingText("Ремонт коробок передач всех марок")}
+      </h2>
+      <p class="section-intro">
+        Механика, классический автомат, вариатор или робот — даже у одной модели
+        тип коробки зависит от года и комплектации. Уточним вашу версию перед
+        записью.
+      </p>
+    </div>
+    <BrandStrip />
+    <a class="primary chapter-action" href={workshop.booking} data-quiz>
+      Спросить о своей модели <Icon name="arrow" size={17} />
+    </a>
+  </div>
+</section>
+<Reviews />
+<WorkshopOffers />
+<section
+  id="faq"
+  class="chapter dark-chapter teeth questions"
+  aria-labelledby="faq-title"
+>
+  <div class="shell chapter-grid">
+    <div>
+      <h2 id="faq-title">{headingText("Вопросы и ответы")}</h2>
+    </div>
+    <div class="faq-list">
+      {faq.map(([question, paragraphs]) => (
+        <details>
+          <summary>{question}</summary>
+          <div>
+            {paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<section
+  id="contacts"
+  class="atlas-surface chapter light-chapter teeth contacts"
+  aria-labelledby="contacts-title"
+>
+  <div class="shell chapter-grid">
+    <div>
+      <h2 id="contacts-title">{headingText("Как нас найти")}</h2>
+      <address>
+        {workshop.address}
+        <br />
+        Метро «Выхино»
+      </address>
+      <a class="map-link" href={mapUrl}>
+        Открыть на Яндекс Картах <Icon name="arrow" size={17} />
+      </a>
+    </div>
+    <div class="contact-panel">
+      <p class="lead">
+        Перед поездкой напишите мастеру, чтобы согласовать время.
+      </p>
+      <div class="actions">
+        <a class="primary" href={workshop.booking} data-quiz>
+          Записаться на приём <Icon name="arrow" size={17} />
+        </a>
+        <MessengerLinks />
+      </div>
+    </div>
+  </div>
+</section>

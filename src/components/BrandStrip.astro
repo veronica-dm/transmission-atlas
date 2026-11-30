@@ -1,0 +1,74 @@
+---
+const logos = [
+  "Toyota",
+  "BMW",
+  "Mercedes-Benz",
+  "Audi",
+  "Volkswagen",
+  "Kia",
+  "Hyundai",
+  "Ford",
+  "Nissan",
+  "Honda",
+  "Renault",
+  "Škoda",
+  "Mazda",
+  "Volvo",
+  "Mitsubishi",
+  "Peugeot",
+  "Citroën",
+  "Subaru",
+  "Suzuki",
+  "Chevrolet",
+  "Acura",
+  "Lexus",
+  "Porsche",
+  "Land Rover",
+  "Jaguar",
+  "Jeep",
+  "Tesla",
+  "Lada",
+  "Chery",
+  "Geely",
+  "Haval",
+  "Changan",
+  "Opel",
+  "Fiat",
+  "Infiniti",
+  "MINI",
+];
+const filename = (name: string) =>
+  name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replaceAll(" ", "-");
+---
+
+<div
+  class="marque-window"
+  role="region"
+  aria-label="Марки автомобилей"
+  tabindex="0"
+>
+  <div class="marque-track">
+    {[0, 1].map((copy) => (
+      <ul
+        aria-hidden={copy === 1 ? "true" : undefined}
+        aria-label={copy === 0 ? "Примеры марок автомобилей" : undefined}
+      >
+        {logos.map((name) => (
+          <li>
+            <img
+              src={`./brands/${filename(name)}.png`}
+              alt=""
+              width="112"
+              height="62"
+            />
+            {name}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

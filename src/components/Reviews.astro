@@ -1,0 +1,90 @@
+---
+import Icon from "./Icon.astro";
+import { headingText } from "../headingText.js";
+import { reviews, sampleReviews } from "../content.js";
+const topics = [
+  "Переборка АКПП",
+  "Замена масла и фильтра",
+  "Повторное обращение",
+  "Запись на диагностику",
+  "Поиск причины гула",
+  "Осмотр после течи",
+  "Согласование сметы",
+  "Подготовка к осмотру",
+];
+const slides = [...reviews, ...sampleReviews];
+---
+
+<section
+  id="reviews"
+  class="atlas-surface chapter light-chapter teeth"
+  aria-labelledby="reviews-title"
+>
+  <div class="shell chapter-grid">
+    <div>
+      <h2 id="reviews-title">{headingText("Отзывы о ремонте")}</h2>
+      <p class="section-intro">Как прошёл ремонт — словами водителей.</p>
+      <div class="review-controls" hidden>
+        <button
+          class="primary"
+          type="button"
+          aria-label="Предыдущий отзыв"
+          aria-controls="review-slides"
+        >
+          <Icon name="previous" size={22} />
+        </button>
+        <span aria-live="polite" aria-atomic="true">
+          1 / {slides.length}
+        </span>
+        <button
+          class="primary"
+          type="button"
+          aria-label="Следующий отзыв"
+          aria-controls="review-slides"
+        >
+          <Icon name="next" size={22} />
+        </button>
+      </div>
+    </div>
+    <div id="review-slides">
+      {slides.map(([author, quote], i) => (
+        <figure>
+          <figcaption>
+            <img
+              src={`./review-avatar-${i + 1}.webp`}
+              width="48"
+              height="48"
+              alt=""
+              loading="lazy"
+            />
+            {author}
+          </figcaption>
+          <h3 class="review-topic">{headingText(topics[i])}</h3>
+          <blockquote>«{quote}»</blockquote>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const controls = document.querySelector<HTMLElement>(".review-controls");
+  const slides = Array.from(
+    document.querySelectorAll<HTMLElement>("#review-slides figure"),
+  );
+  if (controls && slides.length > 1) {
+    let current = 0;
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) =>
+        slide.setAttribute("aria-hidden", String(i !== current)),
+      );
+      controls.querySelector("span")!.textContent =
+        `${current + 1} / ${slides.length}`;
+    };
+    const [back, next] = controls.querySelectorAll("button");
+    back.addEventListener("click", () => show(current - 1));
+    next.addEventListener("click", () => show(current + 1));
+    show(0);
+    controls.hidden = false;
+  }
+</script>
