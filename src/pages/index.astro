@@ -274,5 +274,34 @@ import { services, symptoms, workshop } from "../content.js";
       bindShortWords(document.body);
     </script>
     <Marquiz />
+    <footer>
+      <!-- VISIT_PROOF_BEGIN -->
+      <link
+        rel="stylesheet"
+        href="https://taskclub.ru/visit-proof/static/widget.css"
+      />
+      <div id="visit-proof-root"></div>
+      <script is:inline>
+        window.VISIT_PROOF = {
+          beaconUrl: "https://taskclub.ru/visit-proof",
+          metrikaCounterId: 111942268,
+          metrikaGoal: "promo_check",
+          ensureMetrika: true,
+          sinks: {
+            beacon: true,
+            metrika: true,
+            umami: false,
+            openreplay: false,
+            posthog: false,
+          },
+        };
+      </script>
+      <script
+        is:inline
+        src="https://taskclub.ru/visit-proof/static/widget.js"
+        defer
+      ></script>
+      <!-- VISIT_PROOF_END -->
+    </footer>
   </body>
 </html>
