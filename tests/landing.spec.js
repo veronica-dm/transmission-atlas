@@ -221,6 +221,10 @@ for (const width of [320, 390, 768, 1440, 1920]) {
     }
     await page.getByRole("link", { name: "Посмотреть симптомы" }).click();
     await expect(page).toHaveURL(/#symptoms$/);
+    const pinnedHeader = await page.locator("header").boundingBox();
+    expect(pinnedHeader.y).toBe(0);
+    const symptomsBox = await page.locator("#symptoms").boundingBox();
+    expect(symptomsBox.y).toBeGreaterThanOrEqual(pinnedHeader.height);
     await expect(page.locator("#symptoms li")).toHaveCount(6);
     await openMenu();
     await page.getByRole("link", { name: "Услуги", exact: true }).click();

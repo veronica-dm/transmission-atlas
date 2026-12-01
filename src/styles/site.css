@@ -1,4 +1,5 @@
 :root {
+  scroll-padding-top: 85px;
   --rail-gap: 12px;
   --chapter-columns: minmax(0, 1fr) calc((100% - var(--rail-gap)) / 2);
   --chapter-gap: clamp(32px, 6vw, 90px);
@@ -60,6 +61,9 @@ header,
   background: var(--dark);
 }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   border-bottom: 1px solid #ffffff24;
 }
 .bar,
@@ -1967,6 +1971,13 @@ main section:not(.hero) :is(p, blockquote, .guide-list dd, .price-list dt) {
   }
 }
 @media (max-width: 1000px) {
+  :root {
+    scroll-padding-top: 79px;
+  }
+  header {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
   header .bar {
     flex-wrap: wrap;
     justify-content: space-between;
